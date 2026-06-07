@@ -11,7 +11,7 @@ ECSで起動するSpring BootアプリからLambdaを呼び出す構成を、ロ
 ## 前提環境
 
 - Java 17
-- Maven 3.9+
+- Gradle 8.x 以上
 - Docker Desktop (LocalStackテスト実行時)
 
 ## 構成
@@ -28,20 +28,19 @@ ECSで起動するSpring BootアプリからLambdaを呼び出す構成を、ロ
 ## クイックスタート
 
 ```bash
-mvn -q -DskipTests package
-mvn -q test
+gradle clean build
 ```
 
 LocalStackを使うテストだけ実行する場合:
 
 ```bash
-mvn -q -Dtest=LocalStackLambdaIntegrationTest test
+gradle test --tests com.example.lambdainvoke.integration.LocalStackLambdaIntegrationTest
 ```
 
 ## アプリ起動
 
 ```bash
-mvn spring-boot:run
+gradle bootRun
 ```
 
 サンプルAPI:

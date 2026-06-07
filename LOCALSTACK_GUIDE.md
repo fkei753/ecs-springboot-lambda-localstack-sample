@@ -21,7 +21,7 @@
 ## 3. 前提
 
 - Docker Desktopが起動していること
-- Java 17 / Maven 3.9+
+- Java 17 / Gradle 8.x+
 - テスト依存関係に`org.testcontainers:localstack`が含まれること
 
 ## 4. 実行手順
@@ -29,13 +29,13 @@
 プロジェクトルートで実行:
 
 ```bash
-mvn -q test
+gradle test
 ```
 
 LocalStackテストのみ:
 
 ```bash
-mvn -q -Dtest=LocalStackLambdaIntegrationTest test
+gradle test --tests com.example.lambdainvoke.integration.LocalStackLambdaIntegrationTest
 ```
 
 ## 5. サンプルテストの流れ
